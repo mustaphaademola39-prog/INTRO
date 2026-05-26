@@ -1,0 +1,975 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+    /* Fonts */
+    --font-sans: 'Outfit', sans-serif;
+
+    /* Light Theme (Default) */
+    --bg-gradient: linear-gradient(135deg, #e0e8f6 0%, #eceef4 50%, #f4f6fc 100%);
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --card-border: rgba(255, 255, 255, 0.45);
+    --text-main: #111827;
+    --text-sub: #6b7280;
+    --primary: #6c5ce7;
+    --primary-hover: #5b4bc4;
+    --primary-rgb: 108, 92, 231;
+    --primary-gradient: linear-gradient(135deg, #6c5ce7 0%, #4f46e5 100%);
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --input-border: rgba(0, 0, 0, 0.08);
+    --input-focus-bg: #ffffff;
+    --input-focus-border: #6c5ce7;
+    --btn-text: #ffffff;
+    --btn-ghost-border: rgba(255, 255, 255, 0.8);
+    --btn-ghost-hover-bg: rgba(255, 255, 255, 0.15);
+    --social-btn-bg: rgba(255, 255, 255, 0.7);
+    --social-btn-border: rgba(0, 0, 0, 0.06);
+    --social-btn-hover: rgba(255, 255, 255, 0.9);
+    --checkbox-border: rgba(0, 0, 0, 0.15);
+    --divider-color: rgba(0, 0, 0, 0.08);
+    
+    /* System Colors */
+    --error: #ef4444;
+    --error-bg: rgba(239, 68, 68, 0.1);
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.1);
+    
+    /* Shadows & Effects */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 24px 64px rgba(108, 92, 231, 0.12);
+    --glow-color-1: rgba(108, 92, 231, 0.25);
+    --glow-color-2: rgba(6, 182, 212, 0.2);
+    --glow-color-3: rgba(244, 63, 94, 0.15);
+    --backdrop-blur: 24px;
+}
+
+/* Dark Theme Variables */
+body.dark-mode {
+    --bg-gradient: linear-gradient(135deg, #070913 0%, #0d111d 50%, #111827 100%);
+    --card-bg: rgba(17, 24, 39, 0.65);
+    --card-border: rgba(255, 255, 255, 0.07);
+    --text-main: #f3f4f6;
+    --text-sub: #9ca3af;
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --primary-rgb: 129, 140, 248;
+    --primary-gradient: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+    --input-bg: rgba(17, 24, 39, 0.5);
+    --input-border: rgba(255, 255, 255, 0.08);
+    --input-focus-bg: rgba(17, 24, 39, 0.8);
+    --input-focus-border: #818cf8;
+    --btn-text: #0f172a;
+    --btn-ghost-border: rgba(255, 255, 255, 0.2);
+    --btn-ghost-hover-bg: rgba(255, 255, 255, 0.08);
+    --social-btn-bg: rgba(255, 255, 255, 0.04);
+    --social-btn-border: rgba(255, 255, 255, 0.06);
+    --social-btn-hover: rgba(255, 255, 255, 0.08);
+    --checkbox-border: rgba(255, 255, 255, 0.2);
+    --divider-color: rgba(255, 255, 255, 0.08);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+    --glow-color-1: rgba(129, 140, 248, 0.3);
+    --glow-color-2: rgba(236, 72, 153, 0.25);
+    --glow-color-3: rgba(99, 102, 241, 0.2);
+}
+
+/* ==========================================================================
+   BASE STYLES & RESET
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    transition: background 0.5s ease, color 0.3s ease;
+}
+
+/* ==========================================================================
+   DYNAMIC BACKGROUND DECORATIONS
+   ========================================================================== */
+.bg-decorations {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-sphere {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.8;
+    mix-blend-mode: multiply;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+body.dark-mode .glow-sphere {
+    mix-blend-mode: screen;
+}
+
+.glow-sphere-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--glow-color-1);
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.glow-sphere-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--glow-color-2);
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.glow-sphere-3 {
+    width: 350px;
+    height: 350px;
+    background: var(--glow-color-3);
+    top: 50%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    33% {
+        transform: translate(50px, -30px) scale(1.1) rotate(120deg);
+    }
+    66% {
+        transform: translate(-30px, 50px) scale(0.9) rotate(240deg);
+    }
+    100% {
+        transform: translate(0, 0) scale(1) rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   THEME TOGGLE BUTTON
+   ========================================================================== */
+.theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-main);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: var(--shadow-md);
+    background: var(--social-btn-hover);
+}
+
+.theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.5s ease;
+}
+
+/* Light / Dark rendering logic for icons */
+body.dark-mode .sun-icon {
+    display: block;
+}
+body.dark-mode .moon-icon {
+    display: none;
+}
+body:not(.dark-mode) .sun-icon {
+    display: none;
+}
+body:not(.dark-mode) .moon-icon {
+    display: block;
+}
+
+/* ==========================================================================
+   AUTHENTICATION CARD CONTAINER
+   ========================================================================== */
+.auth-card-wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    width: 900px;
+    max-width: 100%;
+    min-height: 600px;
+    backdrop-filter: blur(var(--backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur));
+    transition: min-height 0.4s ease;
+}
+
+/* ==========================================================================
+   FORM CONTAINER STYLES (DESKTOP SLIDING)
+   ========================================================================== */
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.sign-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+}
+
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Active panel slides (Desktop) */
+.auth-card.right-panel-active .sign-in-container {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.auth-card.right-panel-active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    animation: showSignUp 0.6s forwards;
+}
+
+@keyframes showSignUp {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
+
+/* Forms layout */
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 50px;
+    height: 100%;
+    text-align: center;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & TEXT ELEMENTS
+   ========================================================================== */
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    margin-bottom: 24px;
+}
+
+.divider {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    position: relative;
+    margin: 18px 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    height: 1px;
+    background: var(--divider-color);
+    flex-grow: 1;
+    margin: 0 10px;
+}
+
+.mobile-toggle-text {
+    display: none; /* Desktop only toggle helper */
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    margin-top: 24px;
+}
+
+/* ==========================================================================
+   SOCIAL BUTTONS
+   ========================================================================== */
+.social-container {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.social-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--social-btn-bg);
+    border: 1px solid var(--social-btn-border);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-main);
+}
+
+.social-btn:hover {
+    background: var(--social-btn-hover);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.social-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.social-btn:hover svg {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   INPUTS & FLOATING LABELS
+   ========================================================================== */
+.input-field-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    text-align: left;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    outline: none;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+/* Floating Label Animation logic */
+.input-wrapper label {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-origin: 0 0;
+}
+
+/* Input states for float label */
+.input-wrapper input:focus ~ label,
+.input-wrapper input:not(:placeholder-shown) ~ label {
+    transform: translateY(-135%) scale(0.85);
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--input-focus-border);
+    background: var(--input-focus-bg);
+    box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.15);
+}
+
+/* Password eye toggle btn */
+.password-toggle-btn {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: color 0.3s ease;
+}
+
+.password-toggle-btn:hover {
+    color: var(--text-main);
+}
+
+.password-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Validation error elements */
+.error-msg {
+    font-size: 0.78rem;
+    color: var(--error);
+    display: none;
+    margin-top: 4px;
+    margin-left: 8px;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.input-wrapper.invalid input {
+    border-color: var(--error);
+    background: var(--error-bg);
+}
+
+.input-wrapper.invalid input:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+}
+
+.input-wrapper.invalid label {
+    color: var(--error);
+}
+
+.input-wrapper.invalid .error-msg {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Shake Animation for Invalid Submission */
+.shake-animation {
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* ==========================================================================
+   CHECKBOX & OTHER OPTIONS
+   ========================================================================== */
+.form-options {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+}
+
+.checkbox-wrapper {
+    width: 100%;
+    text-align: left;
+    margin-top: 14px;
+    margin-bottom: 24px;
+}
+
+.custom-checkbox {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    height: 18px;
+    width: 18px;
+    background: var(--input-bg);
+    border: 1px solid var(--checkbox-border);
+    border-radius: 6px;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+    border-color: var(--primary);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.checkmark::after {
+    content: "";
+    display: none;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 2px;
+}
+
+.custom-checkbox input:checked ~ .checkmark::after {
+    display: block;
+}
+
+.custom-checkbox .label-text {
+    color: var(--text-sub);
+}
+
+body.dark-mode .checkmark::after {
+    border-color: var(--btn-text); /* Matches dark button text contrasting color */
+}
+
+/* Links inside text */
+.inline-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.inline-link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.inline-link-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0;
+    transition: color 0.3s ease;
+}
+
+.inline-link-btn:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    background: var(--primary-gradient);
+    color: var(--btn-text);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark-mode .submit-btn {
+    color: #ffffff; /* Override dark system contrast for button gradient texts if needed */
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.4);
+    opacity: 0.95;
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.ghost-btn {
+    background: transparent;
+    border: 1px solid var(--btn-ghost-border);
+    color: #ffffff;
+    padding: 14px 44px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ghost-btn:hover {
+    background: var(--btn-ghost-hover-bg);
+    transform: scale(1.05);
+}
+
+.ghost-btn:active {
+    transform: scale(1);
+}
+
+/* Spinner for Loading State */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: spin 0.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   DESKTOP OVERLAY SLIDER
+   ========================================================================== */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 100;
+}
+
+.auth-card.right-panel-active .overlay-container {
+    transform: translateX(-100%);
+}
+
+.overlay {
+    background: var(--primary-gradient);
+    background-size: cover;
+    background-position: 0 0;
+    color: #ffffff;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.auth-card.right-panel-active .overlay {
+    transform: translateX(50%);
+}
+
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.overlay-left {
+    transform: translateX(-20%);
+}
+
+.auth-card.right-panel-active .overlay-left {
+    transform: translateX(0);
+}
+
+.overlay-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.auth-card.right-panel-active .overlay-right {
+    transform: translateX(20%);
+}
+
+.overlay-panel h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.overlay-panel p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION STYLING
+   ========================================================================== */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10000;
+}
+
+.toast {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 320px;
+    max-width: 420px;
+    position: relative;
+    overflow: hidden;
+    animation: toastSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all 0.3s ease;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast.removing {
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px);
+}
+
+.toast-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.toast.toast-success .toast-icon {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.toast.toast-error .toast-icon {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+.toast-content {
+    flex-grow: 1;
+}
+
+.toast-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-main);
+}
+
+.toast-msg {
+    font-size: 0.82rem;
+    color: var(--text-sub);
+    margin-top: 2px;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-sub);
+    padding: 2px;
+    transition: color 0.3s ease;
+}
+
+.toast-close:hover {
+    color: var(--text-main);
+}
+
+.toast-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Toast Countdown Progress Bar */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+}
+
+.toast-success .toast-progress {
+    background: var(--success);
+}
+
+.toast-error .toast-progress {
+    background: var(--error);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        padding-top: 80px;
+    }
+
+    .theme-toggle {
+        top: 16px;
+        right: 16px;
+    }
+
+    .auth-card {
+        min-height: auto;
+        width: 100%;
+        max-width: 480px;
+        border-radius: 20px;
+    }
+
+    /* Hide desktop overlay container completely */
+    .overlay-container {
+        display: none;
+    }
+
+    /* Stack form containers */
+    .form-container {
+        position: relative;
+        width: 100%;
+        height: auto;
+        opacity: 0;
+        display: none;
+        transition: opacity 0.4s ease;
+    }
+
+    .form-container.mobile-active {
+        opacity: 1;
+        display: block;
+    }
+
+    .form-container form {
+        padding: 40px 24px;
+        height: auto;
+    }
+
+    .mobile-toggle-text {
+        display: block; /* Show helper switcher link on mobile */
+    }
+
+    /* Floating label adjustments for stacked inputs */
+    .input-field-group {
+        gap: 16px;
+    }
+
+    /* Adjust typography */
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        margin-bottom: 20px;
+    }
+
+    /* Toast styling adjustments */
+    .toast-container {
+        top: auto;
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+    }
+
+    .toast {
+        min-width: auto;
+        width: 100%;
+    }
+}
